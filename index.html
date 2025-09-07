@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Timetable</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      padding: 1rem;
+    }
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      overflow-x: auto;
+      padding: 1rem;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 950px; /* scrolls on small screens */
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background: #ddd;
+    }
+    /* Color-coded version */
+    .color td.class { background: #cfe9ff; }
+    .color td.lunch { background: #fff8b3; }
+    .color td.gym { background: #c6f7c6; }
+    .color td.rest { background: #f0f0f0; }
+    .color td.hsk { background: #ffc6c6; }
+    .color td.assignments { background: #e0c6ff; }
+    .color td.coding { background: #c6ffff; }
+    .color td.meditation { background: #ffe0b3; }
+    .color td.personal { background: #ffe8d6; }
+    .color td.wife { background: #ffc6f0; }
+    .color td.cleaning { background: #e5ffc6; }
+    .color td.msgs { background: #ffeab3; }
+    .color td.breakfast { background: #ffffcc; }
+    .color td.namaz { background: #d1ffd6; font-weight: bold; }
+
+    button {
+      display: block;
+      margin: 1rem auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    .warnings {
+      margin: 1rem;
+      padding: 1rem;
+      border: 2px dashed #d9534f;
+      border-radius: 10px;
+      background: #fff5f5;
+      max-width: 500px;
+    }
+    .warnings h2 {
+      color: #d9534f;
+      margin-top: 0;
+      font-size: 18px;
+      text-align: center;
+    }
+    .warnings ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Weekly Timetable</h1>
+<button onclick="toggleColor()">Toggle Color Mode</button>
+
+<div class="wrapper">
+  <div class="container">
+    <table id="schedule">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Monday</th>
+          <th>Tuesday</th>
+          <th>Wednesday</th>
+          <th>Thursday</th>
+          <th>Friday</th>
+          <th>Saturday</th>
+          <th>Sunday</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>4:30 – 4:40 AM</td>
+          <td class="namaz" colspan="7">Fajr Prayer</td>
+        </tr>
+        <tr>
+          <td>9:00 – 9:05 AM</td>
+          <td class="msgs">Morning msgs (wife)</td>
+          <td class="msgs">Morning msgs (wife)</td>
+          <td class="msgs">Morning msgs (wife)</td>
+          <td class="msgs">Morning msgs (wife)</td>
+          <td class="msgs">Morning msgs (wife)</td>
+          <td rowspan="16">It's my day<br>I can do<br>whatever I want</td>
+          <td rowspan="16">It's my day<br>I can do<br>whatever I want</td>
+        </tr>
+        <tr>
+          <td>9:05 – 9:30 AM</td>
+          <td class="breakfast">Freshen + breakfast</td>
+          <td class="breakfast">Freshen + breakfast</td>
+          <td class="breakfast">Freshen + breakfast</td>
+          <td class="breakfast">Freshen + breakfast</td>
+          <td class="breakfast">Freshen + breakfast</td>
+        </tr>
+        <tr>
+          <td>10:10 – 11:50 AM</td>
+          <td class="class">Intro to Embedded Systems<br>North 4 - 301</td>
+          <td class="gym">Gym</td>
+          <td>Free / Study</td>
+          <td class="gym">Gym</td>
+          <td class="class">Mobile Programming<br>North 2 - 203</td>
+        </tr>
+        <tr>
+          <td>12:15 – 12:30 PM</td>
+          <td class="namaz">Dhuhr Prayer</td>
+          <td class="namaz">Dhuhr Prayer</td>
+          <td class="namaz">Dhuhr Prayer</td>
+          <td class="namaz">Dhuhr Prayer</td>
+          <td class="namaz">Friday Prayer<br>(12:30 – 1:30 PM)</td>
+        </tr>
+        <tr>
+          <td>12:30 – 2:00 PM</td>
+          <td class="lunch">Lunch</td>
+          <td class="lunch">Lunch</td>
+          <td class="lunch">Lunch</td>
+          <td class="lunch">Lunch</td>
+          <td class="lunch">Lunch</td>
+        </tr>
+        <tr>
+          <td>2:30 – 4:00 PM</td>
+          <td class="gym">Gym</td>
+          <td class="class">  Software Requirements Eng.Wk1-4 N4-302 / Wk6-17 S2-203</td>
+          <td class="gym">Gym</td>
+          <td class="class">Software Requirements Eng.North 3 - 112</td>
+          <td class="gym">Gym</td>
+        </tr>
+        <tr>
+          <td>4:10 – 4:20 PM</td>
+          <td class="namaz" colspan="5">Asr Prayer</td>
+        </tr>
+        <tr>
+          <td>4:20 – 5:15 PM</td>
+          <td class="rest">Rest</td>
+          <td class="rest">Rest</td>
+          <td class="rest">Rest</td>
+          <td class="rest">Rest</td>
+          <td class="rest">Rest</td>
+        </tr>
+        <tr>
+          <td>5:15 – 5:30 PM</td>
+          <td class="msgs">Msgs (wife)</td>
+          <td class="msgs">Msgs (wife)</td>
+          <td class="msgs">Msgs (wife)</td>
+          <td class="msgs">Msgs (wife)</td>
+          <td class="msgs">Msgs (wife)</td>
+        </tr>
+        <tr>
+          <td>5:30 – 6:00 PM</td>
+          <td class="cleaning">Cleaning House</td>
+          <td class="cleaning">Cleaning House</td>
+          <td class="cleaning">Cleaning House</td>
+          <td class="cleaning">Cleaning House</td>
+          <td class="cleaning">Cleaning House</td>
+        </tr>
+        <tr>
+          <td>6:30 – 6:40 PM</td>
+          <td class="namaz" colspan="5">Maghrib Prayer</td>
+        </tr>
+        <tr>
+          <td>6:40 – 8:00 PM</td>
+          <td class="hsk">HSK Chinese</td>
+          <td class="hsk">HSK Chinese</td>
+          <td class="hsk">HSK Chinese</td>
+          <td class="hsk">HSK Chinese</td>
+          <td class="hsk">HSK Chinese</td>
+        </tr>
+        <tr>
+          <td>7:30 – 7:40 PM</td>
+          <td class="namaz" colspan="5">Isha Prayer</td>
+        </tr>
+        <tr>
+          <td>8:00 – 8:30 PM</td>
+          <td class="lunch">Dinner</td>
+          <td class="lunch">Dinner</td>
+          <td class="lunch">Dinner</td>
+          <td class="lunch">Dinner</td>
+          <td class="lunch">Dinner</td>
+        </tr>
+        <tr>
+          <td>8:30 – 9:30 PM</td>
+          <td class="assignments">Homework / Assignments</td>
+          <td class="assignments">Homework / Assignments</td>
+          <td class="assignments">Homework / Assignments</td>
+          <td class="assignments">Homework / Assignments</td>
+          <td class="assignments">Homework / Assignments</td>
+        </tr>
+        <tr>
+          <td>9:30 – 11:00 PM</td>
+          <td class="coding">Coding practice</td>
+          <td class="coding">Coding practice</td>
+          <td class="coding">Coding practice</td>
+          <td class="coding">Coding practice</td>
+          <td class="coding">Coding practice</td>
+        </tr>
+        <tr>
+          <td>11:00 – 11:15 PM</td>
+          <td class="meditation">Meditation</td>
+          <td class="meditation">Meditation</td>
+          <td class="meditation">Meditation</td>
+          <td class="meditation">Meditation</td>
+          <td class="meditation">Meditation</td>
+        </tr>
+        <tr>
+          <td>11:15 – 11:30 PM</td>
+          <td class="personal">Personal care</td>
+          <td class="personal">Personal care</td>
+          <td class="personal">Personal care</td>
+          <td class="personal">Personal care</td>
+          <td class="personal">Personal care</td>
+        </tr>
+        <tr>
+          <td>11:30 – 1:00 AM</td>
+          <td class="wife">Wife time</td>
+          <td class="wife">Wife time</td>
+          <td class="wife">Wife time</td>
+          <td class="wife">Wife time</td>
+          <td class="wife">Wife time</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warnings">
+    <h2>⚠️ Health Reminders</h2>
+    <ul>
+      <li>No sugar</li>
+      <li>Light salt</li>
+      <li>Drink 3L water daily</li>
+      <li>No cool drinks</li>
+      <li>No sweets</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function toggleColor() {
+    document.getElementById("schedule").classList.toggle("color");
+  }
+</script>
+
+</body>
+</html>
